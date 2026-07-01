@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abriendo Life Fitness...</title>
+  <script>
+    var deeplink     = 'lifefitness://app-link';
+    var iosStore     = 'https://apps.apple.com/us/app/life-fitness-connect-app/id6468623712';
+    var androidStore = 'https://play.google.com/store/apps/details?id=com.lifefitness.connect';
+
+    var isIOS     = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var isAndroid = /Android/i.test(navigator.userAgent);
+    var storeUrl  = isIOS ? iosStore : isAndroid ? androidStore : null;
+
+    window.location.href = deeplink;
+
+    var timer = setTimeout(function() {
+      if (storeUrl) {
+        window.location.href = storeUrl;
+      } else {
+        document.getElementById('fallback').style.display = 'block';
+      }
+    }, 2500);
+
+    window.addEventListener('blur', function() { clearTimeout(timer); });
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) clearTimeout(timer);
+    });
+  </script>
+</head>
+<body>
+  <p>Abriendo Life Fitness...</p>
+  <p id="fallback" style="display:none">
+    Si la app no se abre, descárgala desde tu tienda de aplicaciones.
+  </p>
+</body>
+</html>
